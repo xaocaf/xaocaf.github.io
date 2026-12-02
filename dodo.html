@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>dodo — xaocaf</title>
+<meta name="description" content="dodo, a minimal habit tracker. why it exists, how it works, and how it was built.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="icon" href="assets/icons/favicon.ico" type="image/x-icon">
+</head>
+<body>
+
+  <nav>
+    <a href="index.html">xaocaf</a>
+    <div class="links">
+      <a href="index.html#development">work</a>
+      <a href="index.html#log">log</a>
+      <a href="index.html#about">about</a>
+      <a href="index.html#contact">contact</a>
+    </div>
+  </nav>
+
+  <header class="x cs-head">
+    <img class="cs-mark" src="assets/icons/do2.jpg" alt="do²" width="88" height="88">
+    <h1>one tap a day.</h1>
+    <p class="cs-lede">dodo is a minimal habit tracker. one tap logs a habit, with nothing else competing for attention.</p>
+    <dl class="cs-facts">
+      <div><dt>status</dt><dd>live, v1.0 since oct 25, 2026</dd></div>
+      <div><dt>built with</dt><dd>next.js, react, typescript, prisma, postgresql</dd></div>
+      <div><dt>screens</dt><dd>today, streak, plan, xp, profile</dd></div>
+    </dl>
+    <a class="u cs-open" href="https://do2-web.vercel.app" target="_blank" rel="noopener">try out dodo</a>
+  </header>
+
+  <section class="x block" id="problem">
+    <span class="eyebrow">why it exists</span>
+    <div class="cs-prose">
+      <p>five years of rebuilding a habit system in notion, every year.</p>
+      <p>notion has too much surface area for a beginner, and slows down as data piles up. the worst part: tracking the habits became a habit itself, so the system broke, the cycle restarted, and the loop repeated.</p>
+    </div>
+    <p class="statement">most apps want more of you.</p>
+    <p class="statement">this one wants one tap.</p>
+  </section>
+
+  <section class="x block cs-flat" id="screens">
+    <span class="eyebrow">four pages, nothing else</span>
+    <div class="cs-screens">
+      <figure class="cs-screen">
+        <img class="shot" src="assets/projects/dodo/today-4of4.jpg" alt="today: 4 of 4 logged" width="720" height="1320" loading="lazy">
+        <figcaption><span>today</span><span>log habits, one tap each</span></figcaption>
+      </figure>
+      <figure class="cs-screen low">
+        <img class="shot" src="assets/projects/dodo/streak-9.jpg" alt="streak: 9 days in a row" width="720" height="1320" loading="lazy">
+        <figcaption><span>streak</span><span>climb chart, calendar, per-habit runs</span></figcaption>
+      </figure>
+      <figure class="cs-screen">
+        <img class="shot" src="assets/projects/dodo/plan-board.jpg" alt="plan: 2 done" width="720" height="1320" loading="lazy">
+        <figcaption><span>plan</span><span>task board: to do, in, done, as a staircase</span></figcaption>
+      </figure>
+      <figure class="cs-screen low">
+        <img class="shot" src="assets/projects/dodo/xp-stairs.jpg" alt="xp: 860 xp" width="720" height="1320" loading="lazy">
+        <figcaption><span>xp</span><span>tiers, next goal, this week</span></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="x block cs-flat" id="drawn">
+    <span class="eyebrow">how it works, drawn</span>
+
+    <figure class="dg">
+      <p class="dg-title">one tap, one tick.</p>
+      <p class="dg-lede">the screen changes before the server answers. if the server says no, the screen goes back to how it was.</p>
+      <div class="dg-flow">
+        <div class="dg-node solid"><b>tap</b><span>a habit row</span></div>
+        <div class="dg-link"></div>
+        <div class="dg-node key"><b>screen</b><span>marked done on the same tick</span></div>
+        <div class="dg-link"></div>
+        <div class="dg-node"><b>this browser</b><span>local cache, so a reload shows it at once</span></div>
+        <div class="dg-link"></div>
+        <div class="dg-node"><b>server</b><span>saved in postgresql</span></div>
+      </div>
+      <div class="dg-back" aria-hidden="true"><span>server says no: the screen rolls back</span></div>
+      <figcaption class="dg-cap"><span>no waiting, no spinner</span><span>no sync queue: every write is sent right away</span></figcaption>
+    </figure>
+
+    <figure class="dg">
+      <p class="dg-title">numbers are worked out, not stored.</p>
+      <p class="dg-lede">streaks, xp and completion are recalculated from the raw data every time, so an unlog or a delete shows up everywhere at once.</p>
+      <div class="dg-flow">
+        <div class="dg-zone" style="flex:1 1 0"><em>what you did</em>
+          <div class="dg-node"><b>habits</b><span>and the days they are due</span></div>
+          <div class="dg-node"><b>logs</b><span>one row per habit per day</span></div>
+          <div class="dg-node"><b>tasks</b><span>planned day, finished day</span></div>
+        </div>
+        <div class="dg-link"></div>
+        <div class="dg-node key" style="align-self:center"><b>streak, xp, completion</b><span>recomputed on every change. nothing to drift out of date.</span></div>
+      </div>
+      <figcaption class="dg-cap"><span>a day is a local date like 2026-11-18</span><span>a timezone can't move a log into another day</span></figcaption>
+    </figure>
+  </section>
+
+  <section class="x block cs-flat" id="decisions">
+    <span class="eyebrow">how it works</span>
+    <dl class="offer cs-rows">
+      <div><dt>one tap</dt><dd>logging is one tap, and the screen changes on the same tick.</dd></div>
+      <div><dt>local first</dt><dd>the screen paints from a local cache before the server answers. a failed write rolls the screen back.</dd></div>
+      <div><dt>local days</dt><dd>a day is a local string like 2026-11-18, not a utc timestamp, so a timezone can never move a log into another day.</dd></div>
+      <div><dt>nothing stored as a counter</dt><dd>streaks, xp and completion are recalculated from habits and logs, so a correction shows up everywhere at once.</dd></div>
+      <div><dt>no sign-up</dt><dd>no account, no email. a backup code if you want to move devices.</dd></div>
+    </dl>
+  </section>
+
+  <section class="x block cs-flat" id="devlog">
+    <span class="eyebrow">development log</span>
+    <figure class="cs-climb">
+      <ol class="cs-bars" aria-label="commits per day, oct 19 to nov 23, 2026. 123 in total.">
+          <li class="bar" style="--h:15%" title="oct 19, 6 commits"></li>
+          <li class="bar" style="--h:10%" title="oct 20, 4 commits"></li>
+          <li class="bar" style="--h:0%" title="oct 21, 0 commits"></li>
+          <li class="bar" style="--h:0%" title="oct 22, 0 commits"></li>
+          <li class="bar" style="--h:100%" title="oct 23, 39 commits"></li>
+          <li class="bar" style="--h:100%" title="oct 24, 39 commits"></li>
+          <li class="bar launch" style="--h:0%" title="oct 25, 0 commits"></li>
+          <li class="bar" style="--h:0%" title="oct 26, 0 commits"></li>
+          <li class="bar" style="--h:0%" title="oct 27, 0 commits"></li>
+          <li class="bar" style="--h:0%" title="oct 28, 0 commits"></li>
+          <li class="bar" style="--h:5%" title="oct 29, 2 commits"></li>
+          <li class="bar" style="--h:4%" title="oct 30, 1 commits"></li>
+          <li class="bar" style="--h:0%" title="oct 31, 0 commits"></li>
+          <li class="bar" style="--h:0%" title="nov 1, 0 commits"></li>
+          <li class="bar" style="--h:0%" title="nov 2, 0 commits"></li>
+          <li class="bar" style="--h:0%" title="nov 3, 0 commits"></li>
+          <li class="bar" style="--h:0%" title="nov 4, 0 commits"></li>
+          <li class="bar" style="--h:0%" title="nov 5, 0 commits"></li>
+          <li class="bar" style="--h:0%" title="nov 6, 0 commits"></li>
+          <li class="bar" style="--h:0%" title="nov 7, 0 commits"></li>
+          <li class="bar" style="--h:0%" title="nov 8, 0 commits"></li>
+          <li class="bar" style="--h:0%" title="nov 9, 0 commits"></li>
+          <li class="bar" style="--h:0%" title="nov 10, 0 commits"></li>
+          <li class="bar" style="--h:0%" title="nov 11, 0 commits"></li>
+          <li class="bar" style="--h:0%" title="nov 12, 0 commits"></li>
+          <li class="bar" style="--h:0%" title="nov 13, 0 commits"></li>
+          <li class="bar" style="--h:0%" title="nov 14, 0 commits"></li>
+          <li class="bar" style="--h:0%" title="nov 15, 0 commits"></li>
+          <li class="bar" style="--h:0%" title="nov 16, 0 commits"></li>
+          <li class="bar" style="--h:0%" title="nov 17, 0 commits"></li>
+          <li class="bar" style="--h:0%" title="nov 18, 0 commits"></li>
+          <li class="bar" style="--h:36%" title="nov 19, 14 commits"></li>
+          <li class="bar" style="--h:0%" title="nov 20, 0 commits"></li>
+          <li class="bar" style="--h:41%" title="nov 21, 16 commits"></li>
+          <li class="bar" style="--h:0%" title="nov 22, 0 commits"></li>
+          <li class="bar" style="--h:0%" title="nov 23, 0 commits"></li>
+          <li class="bar" style="--h:5%" title="nov 24, 2 commits"></li>
+      </ol>
+      <figcaption><span>oct 19</span><span>123 commits</span><span>nov 23</span></figcaption>
+    </figure>
+    <div class="entries">
+      <div class="log-entry"><span class="date">Oct 19</span><span>plan: the day switcher finds its place</span></div>
+      <div class="log-entry"><span class="date">Oct 23</span><span>78 commits in two days: landing page, profile, loading skeletons</span></div>
+      <div class="log-entry"><span class="date">Oct 25</span><span>v1.0 published and deployed</span></div>
+      <div class="log-entry"><span class="date">Oct 30</span><span>landing demo video</span></div>
+      <div class="log-entry"><span class="date">Nov 18</span><span>weekly targets, n times per week. xp shown beside what earned it</span></div>
+      <div class="log-entry"><span class="date">Nov 20</span><span>filter the plan board by priority</span></div>
+      <div class="log-entry"><span class="date">Nov 23</span><span>keep the streak when half the habits are logged</span></div>
+    </div>
+  </section>
+
+  <section class="x block cs-flat" id="next">
+    <span class="eyebrow">not in this version</span>
+    <dl class="offer cs-rows">
+      <div><dt>export</dt><dd>coming soon.</dd></div>
+      <div><dt>offline version</dt><dd>planned, not built.</dd></div>
+      <div><dt>reminders</dt><dd>none, on purpose.</dd></div>
+    </dl>
+  </section>
+
+  <footer>
+    <div class="foot x">
+      <div class="ficons">
+        <a href="https://instagram.com/xaocaf" aria-label="Instagram">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r="0.9" fill="currentColor" stroke="none"/></svg>
+        </a>
+        <a href="https://github.com/xaocaf" aria-label="GitHub">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 2.5c-5.25 0-9.5 4.25-9.5 9.5 0 4.2 2.72 7.76 6.5 9.02.48.09.65-.21.65-.46 0-.23-.01-.84-.01-1.64-2.64.57-3.2-1.27-3.2-1.27-.43-1.1-1.06-1.39-1.06-1.39-.86-.59.07-.58.07-.58.96.07 1.46.98 1.46.98.85 1.46 2.23 1.04 2.77.79.09-.62.33-1.04.6-1.28-2.11-.24-4.33-1.05-4.33-4.68 0-1.03.37-1.88.97-2.54-.1-.24-.42-1.2.09-2.5 0 0 .8-.25 2.6.97a9.02 9.02 0 014.74 0c1.8-1.22 2.6-.97 2.6-.97.51 1.3.19 2.26.09 2.5.6.66.97 1.5.97 2.54 0 3.64-2.23 4.44-4.35 4.67.34.29.65.87.65 1.75 0 1.26-.01 2.28-.01 2.59 0 .25.17.56.66.46 3.77-1.26 6.49-4.82 6.49-9.02 0-5.25-4.25-9.5-9.5-9.5z"/></svg>
+        </a>
+      </div>
+      <p class="brand">xaoc/af — aziz ferjani</p>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

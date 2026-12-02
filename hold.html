@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>hold — xaocaf</title>
+<meta name="description" content="hold, folder encryption for the desktop. how it works and how it was built.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="icon" href="assets/icons/favicon.ico" type="image/x-icon">
+</head>
+<body>
+
+  <nav>
+    <a href="index.html">xaocaf</a>
+    <div class="links">
+      <a href="index.html#development">work</a>
+      <a href="index.html#log">log</a>
+      <a href="index.html#about">about</a>
+      <a href="index.html#contact">contact</a>
+    </div>
+  </nav>
+
+  <header class="x cs-head">
+    <img class="cs-mark" src="assets/icons/hold.svg" alt="hold" width="72" height="72">
+    <h1>hold</h1>
+    <p class="cs-lede">secure folder encryption for the desktop. pick or drop a folder, enter a password, done.</p>
+    <dl class="cs-facts">
+      <div><dt>status</dt><dd>desktop app, source public</dd></div>
+      <div><dt>built with</dt><dd>python, flask, pywebview (qt), pycryptodome</dd></div>
+      <div><dt>runs on</dt><dd>linux and windows. a single windows .exe is built with nuitka.</dd></div>
+    </dl>
+    <div class="cs-links"><a class="u" href="https://github.com/xaocaf/hold" target="_blank" rel="noopener">source</a></div>
+  </header>
+
+  <section class="x block" id="screens">
+    <span class="eyebrow">one window</span>
+    <div class="frames">
+      <figure class="frame a">
+        <img class="shot cs-wide" src="assets/projects/hold/encrypt.jpg" alt="hold in encrypt mode" width="2200" height="1440" loading="lazy">
+        <figcaption><span>encrypt. at least 12 characters, and it can't be recovered if you forget it.</span></figcaption>
+      </figure>
+      <figure class="frame c cs-right">
+        <img class="shot cs-wide" src="assets/projects/hold/decrypt.jpg" alt="hold in decrypt mode" width="2200" height="1440" loading="lazy">
+        <figcaption><span>turn the dial to decrypt.</span></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="x block cs-flat" id="drawn">
+    <span class="eyebrow">how it works, drawn</span>
+
+    <figure class="dg">
+      <p class="dg-title">a folder, before and after.</p>
+      <p class="dg-lede">every name is replaced with a random one. the real names, and the files' permissions, are sealed inside the encrypted files.</p>
+      <div class="dg-names">
+        <ul aria-label="before">
+          <li>taxes 2026.pdf</li>
+          <li>photos/</li>
+          <li class="in">beach.jpg</li>
+          <li>notes.txt</li>
+          <li class="meta">&nbsp;</li>
+        </ul>
+        <div class="dg-link"></div>
+        <ul aria-label="after">
+          <li>3f9a1c07d2e84b6a5c19.hold</li>
+          <li>a71e0c9b44f2d8360e5b/</li>
+          <li class="in">9c0d2e71b6a4f8e31d57.hold</li>
+          <li>e4b8f1a0c3d92b7e6a14.hold</li>
+          <li class="meta">.hold-vault</li>
+        </ul>
+      </div>
+      <figcaption class="dg-cap"><span>before</span><span>after: nothing to read, not even what was there</span></figcaption>
+    </figure>
+
+    <figure class="dg">
+      <p class="dg-title">one password, a key for every file.</p>
+      <p class="dg-lede">scrypt makes guessing slow. hkdf then gives each file its own key, salt and nonce, so no two files are locked the same way.</p>
+      <div class="dg-flow">
+        <div class="dg-node solid"><b>password</b><span>at least 12 characters</span></div>
+        <div class="dg-link"></div>
+        <div class="dg-node"><b>scrypt</b><span>128 mib, about half a second per guess</span></div>
+        <div class="dg-link"></div>
+        <div class="dg-node key"><b>folder key</b><span>never written to disk</span></div>
+      </div>
+      <div class="dg-stem r"></div>
+      <div class="dg-fan">
+        <div class="dg-node"><b>file key 1</b><span>own salt, own nonce</span></div>
+        <div class="dg-node"><b>file key 2</b><span>own salt, own nonce</span></div>
+        <div class="dg-node"><b>file key 3</b><span>own salt, own nonce</span></div>
+      </div>
+      <figcaption class="dg-cap"><span>each sealed with aes-256-gcm</span><span>a wrong password or any tampering is detected</span></figcaption>
+    </figure>
+  </section>
+
+  <section class="x block cs-flat" id="steps">
+    <span class="eyebrow">what happens to a folder</span>
+    <ol class="cs-steps">
+      <li><p>scrypt turns the password into a key (128 mib, about half a second), so guessing is slow and costly.</p></li>
+      <li><p>every file gets its own random salt and nonce, and its own hkdf subkey, and is sealed with aes-256-gcm.</p></li>
+      <li><p>file and folder names are randomized. the real names and permissions are encrypted inside.</p></li>
+      <li><p>writes are atomic and fsynced. the original is only removed after the encrypted copy is safe.</p></li>
+      <li><p>originals are overwritten with random data before deletion (best effort on ssds).</p></li>
+    </ol>
+  </section>
+
+  <section class="x block cs-flat" id="decisions">
+    <span class="eyebrow">guard rails</span>
+    <dl class="offer cs-rows">
+      <div><dt>tamper evident</dt><dd>a wrong password or any tampering is detected. nothing lands until the auth tag checks out.</dd></div>
+      <div><dt>stays in the folder</dt><dd>symlinks are never followed, restored names can't escape the folder, nothing gets overwritten.</dd></div>
+      <div><dt>refuses the obvious</dt><dd>drives, your home folder, and hold's own folder.</dd></div>
+      <div><dt>local only</dt><dd>a per-launch token, host checks and a strict content security policy. folder paths come from the os dialog only.</dd></div>
+    </dl>
+  </section>
+
+  <section class="x block cs-flat" id="devlog">
+    <span class="eyebrow">development log</span>
+    <div class="entries">
+      <div class="log-entry"><span class="date">Nov 30</span><span>first commit: the app, the format and a test suite in one go</span></div>
+      <div class="log-entry"><span class="date">Dec 2</span><span>new h mark, in the app and the windows icon</span></div>
+    </div>
+  </section>
+
+  <section class="x block cs-flat" id="next">
+    <span class="eyebrow">known limits</span>
+    <dl class="offer cs-rows">
+      <div><dt>your password</dt><dd>it's only as strong as your password.</dd></div>
+      <div><dt>no audit yet</dt><dd>it hasn't had an independent audit.</dd></div>
+    </dl>
+  </section>
+
+  <footer>
+    <div class="foot x">
+      <div class="ficons">
+        <a href="https://instagram.com/xaocaf" aria-label="Instagram">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r="0.9" fill="currentColor" stroke="none"/></svg>
+        </a>
+        <a href="https://github.com/xaocaf" aria-label="GitHub">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 2.5c-5.25 0-9.5 4.25-9.5 9.5 0 4.2 2.72 7.76 6.5 9.02.48.09.65-.21.65-.46 0-.23-.01-.84-.01-1.64-2.64.57-3.2-1.27-3.2-1.27-.43-1.1-1.06-1.39-1.06-1.39-.86-.59.07-.58.07-.58.96.07 1.46.98 1.46.98.85 1.46 2.23 1.04 2.77.79.09-.62.33-1.04.6-1.28-2.11-.24-4.33-1.05-4.33-4.68 0-1.03.37-1.88.97-2.54-.1-.24-.42-1.2.09-2.5 0 0 .8-.25 2.6.97a9.02 9.02 0 014.74 0c1.8-1.22 2.6-.97 2.6-.97.51 1.3.19 2.26.09 2.5.6.66.97 1.5.97 2.54 0 3.64-2.23 4.44-4.35 4.67.34.29.65.87.65 1.75 0 1.26-.01 2.28-.01 2.59 0 .25.17.56.66.46 3.77-1.26 6.49-4.82 6.49-9.02 0-5.25-4.25-9.5-9.5-9.5z"/></svg>
+        </a>
+      </div>
+      <p class="brand">xaoc/af — aziz ferjani</p>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

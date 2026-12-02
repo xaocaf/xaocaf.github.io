@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>kevu — xaocaf</title>
+<meta name="description" content="kevu, a password manager in two versions that share one encrypted file format. how it works and how it was built.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="icon" href="assets/icons/favicon.ico" type="image/x-icon">
+</head>
+<body>
+
+  <nav>
+    <a href="index.html">xaocaf</a>
+    <div class="links">
+      <a href="index.html#development">work</a>
+      <a href="index.html#log">log</a>
+      <a href="index.html#about">about</a>
+      <a href="index.html#contact">contact</a>
+    </div>
+  </nav>
+
+  <header class="x cs-head">
+    <img class="cs-mark" src="assets/icons/kevu.svg" alt="kevu" width="72" height="72">
+    <h1>kevu</h1>
+    <p class="cs-lede">a password manager in two versions that share one encrypted file format.</p>
+    <dl class="cs-facts">
+      <div><dt>status</dt><dd>online version live, offline version on the desktop</dd></div>
+      <div><dt>offline</dt><dd>python, flask, qt window. vaults are files on your disk.</dd></div>
+      <div><dt>online</dt><dd>next.js, typescript, static export. everything is encrypted in your browser.</dd></div>
+    </dl>
+    <div class="cs-links"><a class="u" href="https://kevu.vercel.app" target="_blank" rel="noopener">try out kevu</a><a class="u" href="https://github.com/xaocaf/kevu" target="_blank" rel="noopener">source</a></div>
+  </header>
+
+  <section class="x block" id="screens">
+    <span class="eyebrow">the online version</span>
+    <div class="frames">
+      <figure class="frame a">
+        <img class="shot cs-wide" src="assets/projects/kevu/create.jpg" alt="kevu: choose a master password" width="2560" height="1600" loading="lazy">
+        <figcaption><span>choose a master password. it can't be recovered.</span></figcaption>
+      </figure>
+      <figure class="frame c cs-right">
+        <img class="shot cs-wide" src="assets/projects/kevu/vault.jpg" alt="kevu: an empty vault" width="2560" height="1600" loading="lazy">
+        <figcaption><span>a new vault: folders, favorites, categories, trash.</span></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="x block cs-flat" id="phone">
+    <span class="eyebrow">on a phone</span>
+    <div class="cs-screens">
+      <figure class="cs-screen">
+        <img class="shot" src="assets/projects/kevu/m-unlock.jpg" alt="kevu on a phone: unlock with the master password" width="720" height="1320" loading="lazy">
+        <figcaption><span>unlock</span><span>one master password opens every folder</span></figcaption>
+      </figure>
+      <figure class="cs-screen low">
+        <img class="shot" src="assets/projects/kevu/m-folder.jpg" alt="kevu on a phone: a folder with four items" width="720" height="1320" loading="lazy">
+        <figcaption><span>folder</span><span>each folder is its own encrypted file</span></figcaption>
+      </figure>
+      <figure class="cs-screen">
+        <img class="shot" src="assets/projects/kevu/m-item.jpg" alt="kevu on a phone: one login, password hidden" width="720" height="1320" loading="lazy">
+        <figcaption><span>item</span><span>website, username, password, note</span></figcaption>
+      </figure>
+      <figure class="cs-screen low">
+        <img class="shot" src="assets/projects/kevu/m-categories.jpg" alt="kevu on a phone: categories" width="720" height="1320" loading="lazy">
+        <figcaption><span>categories</span><span>email, social, finance, wallets, dev, wi-fi</span></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="x block cs-flat" id="drawn">
+    <span class="eyebrow">how it works, drawn</span>
+
+    <figure class="dg">
+      <p class="dg-title">from your password to a locked file.</p>
+      <p class="dg-lede">the master password is turned into a key, the key locks the folder, and only the locked file is kept. the password and the key are never saved.</p>
+      <div class="dg-flow">
+        <div class="dg-node solid"><b>master password</b><span>typed, never stored</span></div>
+        <div class="dg-link"></div>
+        <div class="dg-node"><b>argon2id</b><span>256 mb, 4 passes, a random salt. slow on purpose.</span></div>
+        <div class="dg-link"></div>
+        <div class="dg-node key"><b>key</b><span>256 bits, only in memory while unlocked</span></div>
+        <div class="dg-link"></div>
+        <div class="dg-node"><b>aes-gcm</b><span>256-bit, a fresh nonce on every save</span></div>
+        <div class="dg-link"></div>
+        <div class="dg-node"><b>vault file</b><span>base64 text, unreadable without the key</span></div>
+      </div>
+      <figcaption class="dg-cap"><span>forget the password and nothing can open it</span><span>not even kevu</span></figcaption>
+    </figure>
+
+    <figure class="dg">
+      <p class="dg-title">what leaves your device.</p>
+      <p class="dg-lede">in the online version everything happens in the browser. the server only hands over the app itself, and nothing comes back.</p>
+      <div class="dg-flow">
+        <div class="dg-zone" style="flex:1 1 0"><em>your device</em>
+          <div class="dg-node"><b>you</b><span>type the master password</span></div>
+          <div class="dg-node key"><b>kevu</b><span>encrypts and decrypts, right here</span></div>
+          <div class="dg-node"><b>browser storage</b><span>encrypted files only</span></div>
+        </div>
+        <div class="dg-across">
+          <p>the app's code, once</p>
+          <p class="no">nothing back: no password, no key, no plaintext</p>
+        </div>
+        <div class="dg-node" style="align-self:center;flex:0 1 160px"><b>server</b><span>static files. no api, no database, no code that runs.</span></div>
+      </div>
+    </figure>
+
+    <figure class="dg">
+      <p class="dg-title">change one byte and it won't open.</p>
+      <p class="dg-lede">aes-gcm seals the file with a tag, and the header is part of the seal. any edit, even to the settings in the header, breaks it.</p>
+      <div class="dg-bytes">
+        <span>as saved</span><ol><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li></ol>
+        <span>one byte changed</span><ol><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li class="flip"></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li></ol>
+        <p class="dg-verdict">refused. a modified file and a wrong password look the same, on purpose.</p>
+      </div>
+    </figure>
+  </section>
+
+  <section class="x block cs-flat" id="decisions">
+    <span class="eyebrow">how it stays secure</span>
+    <dl class="offer cs-rows">
+      <div><dt>one file per folder</dt><dd>aes-256-gcm with a key from argon2id (256 mb, 4 passes) and a random salt and nonce per save.</dd></div>
+      <div><dt>nothing to steal</dt><dd>no master password is stored anywhere. forget it and the data cannot be recovered.</dd></div>
+      <div><dt>only on your device</dt><dd>the online version never sends a password, key or plaintext to a server. there is no server code at all.</dd></div>
+      <div><dt>no outside scripts</dt><dd>no analytics, no external fonts or cdns. the few inline scripts are allowed by their sha-256 hash.</dd></div>
+      <div><dt>safe saves</dt><dd>saves are checked by decrypting them again first, then written atomically so a crash cannot corrupt a vault.</dd></div>
+    </dl>
+  </section>
+
+  <section class="x block cs-flat" id="format">
+    <span class="eyebrow">one file format</span>
+    <p class="cs-note">a vault made by one version opens in the other. every file starts with the same 45-byte header, and the whole header is authenticated.</p>
+    <figure class="cs-bytes" aria-label="kevu file header, 45 bytes">
+      <ol class="bar" aria-hidden="true"><li style="--b:6" title="magic, 6 bytes"></li><li style="--b:1" title="version, 1 bytes"></li><li style="--b:1" title="algorithm, 1 bytes"></li><li style="--b:4" title="passes, 4 bytes"></li><li style="--b:4" title="memory, 4 bytes"></li><li style="--b:1" title="lanes, 1 bytes"></li><li style="--b:16" title="salt, 16 bytes"></li><li style="--b:12" title="nonce, 12 bytes"></li></ol>
+      <ol class="key"><li><span>magic</span><em>6</em></li><li><span>version</span><em>1</em></li><li><span>algorithm</span><em>1</em></li><li><span>passes</span><em>4</em></li><li><span>memory</span><em>4</em></li><li><span>lanes</span><em>1</em></li><li><span>salt</span><em>16</em></li><li><span>nonce</span><em>12</em></li></ol>
+      <figcaption><span>header, in bytes</span><span>then the ciphertext and its 16-byte tag</span></figcaption>
+    </figure>
+  </section>
+
+  <section class="x block cs-flat" id="devlog">
+    <span class="eyebrow">development log</span>
+    <figure class="cs-time">
+      <ol aria-label="12 commits between 23:10 on nov 30 and 01:09 on dec 1, 2026"><li style="--x:7.69%" title="23:10 initial commit"></li><li style="--x:26.92%" title="23:35 split into offline and online"></li><li style="--x:27.69%" title="23:36 contributing workflow"></li><li style="--x:40.00%" title="23:52 typescript web app"></li><li style="--x:42.31%" title="23:55 format spec and test vectors"></li><li style="--x:43.85%" title="23:57 cross-language tests"></li><li style="--x:44.62%" title="23:58 offline tests"></li><li style="--x:83.08%" title="00:48 rebuild on next.js"></li><li style="--x:85.38%" title="00:51 finish stalled fade-ins"></li><li style="--x:94.62%" title="01:03 vercel output fix"></li><li style="--x:95.38%" title="01:04 vercel output fix"></li><li style="--x:99.23%" title="01:09 consolidate .gitignore"></li></ol>
+      <figcaption><span>nov 30, 23:10</span><span>12 commits in two hours</span><span>dec 1, 01:09</span></figcaption>
+    </figure>
+    <div class="entries">
+      <div class="log-entry"><span class="date">Nov 30</span><span>split into offline and online, with shared docs and test vectors</span></div>
+      <div class="log-entry"><span class="date">Nov 30</span><span>typescript web app with in-browser encrypted storage</span></div>
+      <div class="log-entry"><span class="date">Nov 30</span><span>a written spec for the file format, checked by both versions</span></div>
+      <div class="log-entry"><span class="date">Nov 30</span><span>python and typescript decrypt each other's files</span></div>
+      <div class="log-entry"><span class="date">Dec 1</span><span>online version rebuilt on next.js; a screen can never stay blank</span></div>
+    </div>
+  </section>
+
+  <section class="x block cs-flat" id="next">
+    <span class="eyebrow">known limits</span>
+    <dl class="offer cs-rows">
+      <div><dt>no normalization</dt><dd>the same visible password typed on a different keyboard can be a different key.</dd></div>
+      <div><dt>size shows</dt><dd>there is no padding, so a file's size reveals roughly how much is stored.</dd></div>
+      <div><dt>browser memory</dt><dd>files that ask for more than 1 gb of memory are refused online.</dd></div>
+    </dl>
+  </section>
+
+  <footer>
+    <div class="foot x">
+      <div class="ficons">
+        <a href="https://instagram.com/xaocaf" aria-label="Instagram">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r="0.9" fill="currentColor" stroke="none"/></svg>
+        </a>
+        <a href="https://github.com/xaocaf" aria-label="GitHub">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 2.5c-5.25 0-9.5 4.25-9.5 9.5 0 4.2 2.72 7.76 6.5 9.02.48.09.65-.21.65-.46 0-.23-.01-.84-.01-1.64-2.64.57-3.2-1.27-3.2-1.27-.43-1.1-1.06-1.39-1.06-1.39-.86-.59.07-.58.07-.58.96.07 1.46.98 1.46.98.85 1.46 2.23 1.04 2.77.79.09-.62.33-1.04.6-1.28-2.11-.24-4.33-1.05-4.33-4.68 0-1.03.37-1.88.97-2.54-.1-.24-.42-1.2.09-2.5 0 0 .8-.25 2.6.97a9.02 9.02 0 014.74 0c1.8-1.22 2.6-.97 2.6-.97.51 1.3.19 2.26.09 2.5.6.66.97 1.5.97 2.54 0 3.64-2.23 4.44-4.35 4.67.34.29.65.87.65 1.75 0 1.26-.01 2.28-.01 2.59 0 .25.17.56.66.46 3.77-1.26 6.49-4.82 6.49-9.02 0-5.25-4.25-9.5-9.5-9.5z"/></svg>
+        </a>
+      </div>
+      <p class="brand">xaoc/af — aziz ferjani</p>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
