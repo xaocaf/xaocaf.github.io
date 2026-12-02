@@ -31,11 +31,13 @@ nav .links{display:flex;gap:26px;}
 .hero .name{font-size:13px;letter-spacing:0.06em;color:var(--dim);margin-bottom:26px;}
 .hero h1{font-size:clamp(38px,7.5vw,64px);line-height:1.22;font-weight:300;max-width:15ch;}
 .hero .scroll{position:absolute;bottom:34px;font-size:11px;letter-spacing:0.08em;color:var(--dim);}
-.enter{opacity:0;transform:translateY(10px);transition:opacity 0.9s ease, transform 0.9s ease;}
-.enter.in{opacity:1;transform:translateY(0);}
-@media (prefers-reduced-motion: reduce){
-  .enter{opacity:1;transform:none;transition:none;}
+/* entrance runs in css; main.js marks it finished so the hero can never stay hidden */
+@media (prefers-reduced-motion: no-preference){
+  .enter{animation:enter 0.9s ease both;animation-delay:0.15s;}
+  .enter + .enter{animation-delay:0.33s;}
 }
+.enter.in{animation:none;opacity:1;transform:none;}
+@keyframes enter{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:none;}}
 
 .block{padding-top:120px;padding-bottom:120px;}
 .eyebrow{font-size:12px;letter-spacing:0.03em;color:var(--dim);margin-bottom:24px;display:block;}
@@ -87,6 +89,7 @@ main{padding-bottom:100px;}
 
 /* about */
 .about p{font-size:clamp(19px,2.6vw,23px);font-weight:300;font-family:'Fraunces',serif;line-height:1.6;max-width:26ch;}
+.about p + p{margin-top:22px;}
 .about .loc{font-size:13px;color:var(--dim);margin-top:26px;font-family:'Inter',sans-serif;}
 
 /* aside-shot — the one shared "small photo" pattern, used in About and Contact.
@@ -116,6 +119,7 @@ main{padding-bottom:100px;}
 
 .contact{text-align:center;}
 .contact .aside-shot{margin:0 auto 40px;}
+.contact .mail{display:inline-block;margin-top:24px;font-size:15px;}
 .contact h2{font-size:clamp(30px,5vw,44px);font-weight:300;}
 
 /* footer — shared by every page */
@@ -154,3 +158,16 @@ footer{padding:64px 26px 56px;}
 
   .aside-shot{width:180px;}
 }
+/* project marks (kevu, hold) sit inside the same thumb square */
+.thumb.mark{padding:6px;object-fit:contain;background:none;}
+@media(max-width:640px){.thumb.mark{padding:4px;}}
+
+/* full view — one photo on true black, the whole frame, nothing else */
+.shot{cursor:zoom-in;}
+.shot:focus-visible{outline:1px solid var(--fg);outline-offset:3px;}
+.view{position:fixed;inset:0;z-index:100;background:#000;display:flex;align-items:center;justify-content:center;padding:4vmin;cursor:zoom-out;opacity:0;transition:opacity 0.25s ease;}
+.view.on{opacity:1;}
+.view[hidden]{display:none;}
+.view img{display:block;max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;}
+.viewing,.viewing body{overflow:hidden;}
+@media (prefers-reduced-motion:reduce){.view{transition:none;}}

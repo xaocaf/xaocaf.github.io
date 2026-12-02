@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="64 64 384 384" width="256" height="256" role="img" aria-label="hold" color="#ece7dc">
+  <title>hold</title>
+  <g fill="none" stroke="currentColor" stroke-width="56" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M176 96V416"/>
+    <path d="M176 260a80 80 0 0 1 160 0V416"/>
+  </g>
+  <circle cx="256" cy="340" r="28" fill="currentColor"/></svg>
