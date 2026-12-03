@@ -113,3 +113,18 @@
   view.addEventListener('click', close);
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
 })();
+
+// journey teaser: hold the route back, then draw it once when the map scrolls into view.
+// without js, or with reduced motion, it simply shows fully drawn.
+(function () {
+  var teaser = document.querySelector('.journey');
+  if (!teaser || !('IntersectionObserver' in window)) return;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  teaser.classList.add('wait');
+  var seen = new IntersectionObserver(function (entries) {
+    if (!entries[0].isIntersecting) return;
+    seen.disconnect();
+    setTimeout(function () { teaser.classList.add('drawn'); }, 60); // a beat after it settles in view
+  }, { threshold: 0.4 });
+  seen.observe(teaser);
+})();

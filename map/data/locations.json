@@ -1,0 +1,92 @@
+[
+  {
+    "id": "tunis",
+    "name": "Tunis",
+    "lat": 36.8008,
+    "lon": 10.18
+  },
+  {
+    "id": "sousse",
+    "name": "Sousse",
+    "lat": 35.8256,
+    "lon": 10.6084
+  },
+  {
+    "id": "kairouan",
+    "name": "Kairouan",
+    "lat": 35.6781,
+    "lon": 10.0963
+  },
+  {
+    "id": "tozeur",
+    "name": "Tozeur",
+    "lat": 34.01634,
+    "lon": 7.9103
+  },
+  {
+    "id": "djerba",
+    "name": "Djerba",
+    "lat": 33.8076,
+    "lon": 10.8451
+  },
+  {
+    "id": "el-jem",
+    "name": "El Jem",
+    "lat": 35.29642,
+    "lon": 10.7044
+  },
+  {
+    "id": "zaghouan",
+    "name": "zaghouan",
+    "lat": 36.33807,
+    "lon": 10.01685
+  },
+  {
+    "id": "el-kef",
+    "name": "el kef",
+    "lat": 36.16692,
+    "lon": 8.66112
+  },
+  {
+    "id": "tabarka",
+    "name": "tabarka",
+    "lat": 36.94563,
+    "lon": 8.70722
+  },
+  {
+    "id": "mahdia",
+    "name": "mahdia",
+    "lat": 35.50477,
+    "lon": 11.03146
+  },
+  {
+    "id": "hergla",
+    "name": "hergla",
+    "lat": 36.02752,
+    "lon": 10.49658
+  },
+  {
+    "id": "douira",
+    "name": "douira",
+    "lat": 35.25056,
+    "lon": 11.07931
+  },
+  {
+    "id": "chebba",
+    "name": "chebba",
+    "lat": 35.23352,
+    "lon": 11.08065
+  },
+  {
+    "id": "sidi-bou-said",
+    "name": "sidi bou said",
+    "lat": 36.87276,
+    "lon": 10.33916
+  },
+  {
+    "id": "nabeul",
+    "name": "nabeul",
+    "lat": 36.52032,
+    "lon": 10.24253
+  }
+]

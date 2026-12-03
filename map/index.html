@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>xaocaf — journey</title>
+<meta name="description" content="A journey through Tunisia, north to south, in xaocaf's photographs.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/style.css?v=journey-12">
+<link rel="stylesheet" href="map.css?v=journey-12">
+<link rel="icon" href="../assets/icons/favicon.ico" type="image/x-icon">
+<!-- light on black before any stylesheet arrives, so the page is never black-on-black or blinding -->
+<style>html,body{background:#000;color:#ece7dc;}a{color:inherit;}</style>
+
+<!-- three.js is pinned and loaded as ES modules; no build step -->
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.186.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.186.0/examples/jsm/"
+  }
+}
+</script>
+</head>
+<body class="journey-page">
+
+  <nav>
+    <a href="../index.html">xaocaf</a>
+    <div class="links">
+      <a href="../index.html#photography-intro">work</a>
+      <a href="../index.html#log">log</a>
+      <a href="../index.html#about">about</a>
+      <a href="../index.html#contact">contact</a>
+    </div>
+    <a class="nav-close" href="../index.html#journey">close</a>
+  </nav>
+
+  <!-- the map: the background on phones, the left half on desktop. each stop's name on it
+       is a button that jumps to that stop -->
+  <div class="map-frame" id="map-frame" role="navigation" aria-label="stops, north to south"></div>
+
+  <main class="journey-main" id="journey">
+    <!-- start and end: on phones the words sit above and below the map, never on it -->
+    <section class="intro" id="intro">
+      <div class="ends-top">
+        <span class="eyebrow">Journey</span>
+        <h1>Tunisia</h1>
+        <p class="intro-line" id="intro-line">loading the journey</p>
+      </div>
+      <p class="ends-bottom intro-hint">scroll to begin</p>
+    </section>
+
+    <!-- stops are inserted here, north to south -->
+
+    <section class="outro" id="outro">
+      <div class="ends-top">
+        <span class="eyebrow">Journey</span>
+        <p class="outro-line">the end of the route.</p>
+      </div>
+      <p class="ends-bottom outro-links">
+        <a class="u" href="#journey" id="restart">back to the start</a>
+        <a class="u" href="../index.html">home</a>
+      </p>
+    </section>
+  </main>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="photo" hidden>
+    <div class="lightbox-media" id="lightbox-media"></div>
+    <div class="lightbox-bar">
+      <p class="lightbox-text" id="lightbox-text"></p>
+      <span class="lightbox-side">
+        <span id="lightbox-index"></span>
+        <span class="lightbox-nav">
+          <button class="text-btn" id="lightbox-prev" type="button">prev</button>
+          <button class="text-btn" id="lightbox-next" type="button">next</button>
+          <button class="text-btn" id="lightbox-close" type="button">close</button>
+        </span>
+      </span>
+    </div>
+  </div>
+
+  <noscript><p class="x" style="padding-top:160px;color:var(--dim);font-size:14px;">the journey needs javascript.</p></noscript>
+
+  <script src="../assets/js/main.js?v=journey-12"></script>
+  <script type="module" src="js/main.js?v=journey-12"></script>
+</body>
+</html>
