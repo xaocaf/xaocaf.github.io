@@ -92,18 +92,19 @@
 
     <figure class="dg">
       <p class="dg-title">what leaves your device.</p>
-      <p class="dg-lede">in the online version everything happens in the browser. the server only hands over the app itself, and nothing comes back.</p>
+      <p class="dg-lede">without sync, nothing. your vault stays encrypted in your browser's own storage, even after you close the tab. sync is optional and off by default. turn it on and your files are encrypted before they are sent.</p>
       <div class="dg-flow">
         <div class="dg-zone" style="flex:1 1 0"><em>your device</em>
           <div class="dg-node"><b>you</b><span>type the master password</span></div>
           <div class="dg-node key"><b>kevu</b><span>encrypts and decrypts, right here</span></div>
-          <div class="dg-node"><b>browser storage</b><span>encrypted files only</span></div>
+          <div class="dg-node"><b>browser storage</b><span>encrypted files, kept on this device</span></div>
         </div>
         <div class="dg-across">
           <p>the app's code, once</p>
-          <p class="no">nothing back: no password, no key, no plaintext</p>
+          <p class="no">only with sync on: encrypted files</p>
+          <p class="no">never: your password, vault key or plaintext</p>
         </div>
-        <div class="dg-node" style="align-self:center;flex:0 1 160px"><b>server</b><span>static files. no api, no database, no code that runs.</span></div>
+        <div class="dg-node" style="align-self:center;flex:0 1 160px"><b>server</b><span>the app's static files. with sync on, a small api and a database that hold encrypted files.</span></div>
       </div>
     </figure>
 
@@ -123,7 +124,8 @@
     <dl class="offer cs-rows">
       <div><dt>one file per folder</dt><dd>aes-256-gcm with a key from argon2id (256 mb, 4 passes) and a random salt and nonce per save.</dd></div>
       <div><dt>nothing to steal</dt><dd>no master password is stored anywhere. forget it and the data cannot be recovered.</dd></div>
-      <div><dt>only on your device</dt><dd>the online version never sends a password, key or plaintext to a server. there is no server code at all.</dd></div>
+      <div><dt>only on your device</dt><dd>encryption happens on your device. your master password, vault key and plaintext are never sent to a server.</dd></div>
+      <div><dt>sync is optional</dt><dd>off until you turn it on. without it your vault stays in your browser, or on your disk with the desktop app. with it, the cloud stores encrypted copies that need both your sync phrase and your master password to read.</dd></div>
       <div><dt>no outside scripts</dt><dd>no analytics, no external fonts or cdns. the few inline scripts are allowed by their sha-256 hash.</dd></div>
       <div><dt>safe saves</dt><dd>saves are checked by decrypting them again first, then written atomically so a crash cannot corrupt a vault.</dd></div>
     </dl>
@@ -131,7 +133,7 @@
 
   <section class="x block cs-flat" id="format">
     <span class="eyebrow">one file format</span>
-    <p class="cs-note">a vault made by one version opens in the other. every file starts with the same 45-byte header, and the whole header is authenticated.</p>
+    <p class="cs-note">the desktop and web apps open the same vaults. every file starts with the same 45-byte header, and the whole header is authenticated.</p>
     <figure class="cs-bytes" aria-label="kevu file header, 45 bytes">
       <ol class="bar" aria-hidden="true"><li style="--b:6" title="magic, 6 bytes"></li><li style="--b:1" title="version, 1 bytes"></li><li style="--b:1" title="algorithm, 1 bytes"></li><li style="--b:4" title="passes, 4 bytes"></li><li style="--b:4" title="memory, 4 bytes"></li><li style="--b:1" title="lanes, 1 bytes"></li><li style="--b:16" title="salt, 16 bytes"></li><li style="--b:12" title="nonce, 12 bytes"></li></ol>
       <ol class="key"><li><span>magic</span><em>6</em></li><li><span>version</span><em>1</em></li><li><span>algorithm</span><em>1</em></li><li><span>passes</span><em>4</em></li><li><span>memory</span><em>4</em></li><li><span>lanes</span><em>1</em></li><li><span>salt</span><em>16</em></li><li><span>nonce</span><em>12</em></li></ol>
