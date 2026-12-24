@@ -366,3 +366,44 @@ footer{padding:64px 26px 56px;}
   .journey-go{align-self:flex-start;}
 }
 @media (prefers-reduced-motion:reduce){.journey-svg{transition:none;}}
+
+/* cuts: line drawings made from a real reel. cream is what stays, dim is what was there. */
+.cs-line{display:block;width:100%;height:auto;overflow:visible;fill:none;stroke-linejoin:round;stroke-linecap:round;}
+.cs-line *{vector-effect:non-scaling-stroke;}
+.cs-line .on{stroke:var(--fg);stroke-width:1.2;}
+.cs-line .off{stroke:var(--dim);stroke-width:1;}
+.cs-line .box{stroke:rgba(236,231,220,0.22);}
+.cs-line .keep{fill:rgba(236,231,220,0.12);}
+.cs-line .grip{stroke:var(--fg);stroke-width:3;stroke-linecap:butt;}
+.cs-line .dot,.cs-line .solid{fill:var(--fg);}
+.cs-line .txt{fill:var(--dim);font-size:11px;}
+.cs-reel .full{fill:var(--fg);opacity:0.85;}
+.cs-reel .slow{stroke:var(--fg);}
+
+/* where it came from: three stages, one drawing each */
+.cs-born{list-style:none;}
+.cs-born li{display:flex;gap:32px;align-items:center;padding:28px 0;border-top:1px solid var(--line);}
+.cs-born li:last-child{border-bottom:1px solid var(--line);}
+.cs-born svg{flex:0 0 200px;width:200px;}
+.cs-born b{display:block;font-family:'Fraunces',serif;font-weight:300;font-size:22px;line-height:1.3;margin-bottom:6px;}
+.cs-born p{font-size:14px;color:var(--dim);max-width:40ch;}
+
+/* the mark is drawn, then cut, once */
+.cs-cut{width:auto;height:96px;overflow:visible;fill:none;stroke:var(--fg);stroke-width:4;}
+.cs-cut .body{stroke-dasharray:1;}
+.cs-cut .piece,.cs-cut .blade{opacity:0;}
+.cs-cut .blade{stroke-width:2;stroke-dasharray:1 2;}
+@media (prefers-reduced-motion:no-preference){
+  .cs-cut .body{animation:cut-draw 1s cubic-bezier(.45,0,.25,1) 0.2s both;}
+  .cs-cut .blade{animation:cut-blade 0.36s ease-in-out 1.15s both;}
+  .cs-cut .blade + .blade{animation-delay:1.27s;}
+  .cs-cut .piece{transform-box:fill-box;transform-origin:center;animation:cut-fall 0.8s cubic-bezier(.5,0,.8,.6) 1.45s both;}
+}
+@keyframes cut-draw{from{stroke-dashoffset:1;}to{stroke-dashoffset:0;}}
+@keyframes cut-blade{0%{opacity:1;stroke-dashoffset:1;}50%{opacity:1;stroke-dashoffset:0;}99%{opacity:1;stroke-dashoffset:-1;}100%{opacity:0;stroke-dashoffset:-1;}}
+@keyframes cut-fall{0%{opacity:0;transform:none;}1%{opacity:1;}30%{opacity:1;transform:translateX(10px);}100%{opacity:0;transform:translate(24px,90px) rotate(50deg);}}
+
+@media(max-width:640px){
+  .cs-born li{flex-direction:column;align-items:flex-start;gap:18px;}
+  .cs-born svg{flex:none;width:100%;max-width:260px;}
+}

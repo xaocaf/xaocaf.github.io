@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>cuts — xaocaf</title>
+<meta name="description" content="cuts, a desktop editor for black and white reels. where it came from and how it works.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css?v=cuts-1">
+<link rel="icon" href="assets/icons/favicon.ico" type="image/x-icon">
+</head>
+<body>
+
+  <nav>
+    <a href="index.html">xaocaf</a>
+    <div class="links">
+      <a href="index.html#development">work</a>
+      <a href="index.html#log">log</a>
+      <a href="index.html#about">about</a>
+      <a href="index.html#contact">contact</a>
+    </div>
+  </nav>
+
+  <header class="x cs-head">
+    <svg class="cs-mark cs-cut" viewBox="-2.5 -2.5 95 165" role="img" aria-label="cuts">
+      <path class="body" pathLength="1" d="M90 54V0H0V160H90V82L74 94V144H16V16H74V66Z"/>
+      <path class="piece" d="M90 54L74 66V94L90 82Z"/>
+      <path class="blade" pathLength="1" d="M116 34.500L50 84"/><path class="blade" pathLength="1" d="M116 62.500L50 112"/>
+    </svg>
+    <h1>cuts</h1>
+    <p class="cs-lede">desktop editor for black and white reels. pick or drop a folder of clips.</p>
+    <dl class="cs-facts">
+      <div><dt>status</dt><dd>desktop app, source public</dd></div>
+      <div><dt>built with</dt><dd>python, flask, pywebview (qt), opencv, ffmpeg</dd></div>
+      <div><dt>runs on</dt><dd>linux. not tested on windows or mac yet.</dd></div>
+    </dl>
+    <div class="cs-links"><a class="u" href="https://github.com/xaocaf/cuts" target="_blank" rel="noopener">source</a></div>
+  </header>
+
+  <section class="x block" id="born">
+    <span class="eyebrow">how it was born</span>
+    <ol class="cs-born">
+      <li>
+        <svg class="cs-line" viewBox="0 0 200 120" aria-hidden="true">
+          <path class="on" d="M10 34H74L58 74H10ZM92 34H146L130 74H76Z"/><path class="off" d="M164 34H190V74H148Z"/>
+          <path class="off" d="M10 47H69M10 61H63M87 47H141M81 61H135M159 47H190M153 61H190"/>
+          <path class="on" d="M92 14L58 98M164 14L130 98"/>
+          <path class="off" d="M70 96L84 92L80 108L66 112ZM140 100L152 104L144 116L132 112Z"/>
+        </svg>
+        <div><b>by hand</b><p>the same steps for every reel: mute it, keep one to three seconds of each clip, zoom in, zoom out, crop, steady it, black and white.</p></div>
+      </li>
+      <li>
+        <svg class="cs-line" viewBox="0 0 200 120" aria-hidden="true">
+          <rect class="box" x="10" y="8" width="180" height="104"/>
+          <g class="txt"><text x="22" y="30">"start": 0.9,</text><text x="22" y="48">"dur": 1.374,</text><text x="22" y="66">"zoom": "in",</text><text x="22" y="84">"amt": 0.027,</text><text x="22" y="102">"focus": [0.332, 0.628]</text></g>
+          <path class="on" d="M98 54V70"/>
+        </svg>
+        <div><b>a script</b><p>it made the whole edit in one command. to change a shot, you opened a file full of numbers.</p></div>
+      </li>
+      <li>
+        <svg class="cs-line" viewBox="0 0 200 120" aria-hidden="true">
+          <rect class="box" x="10" y="8" width="180" height="104"/>
+          <rect class="on" x="83" y="18" width="34" height="58"/><path class="solid" d="M96 41L106 47L96 53Z"/>
+          <path class="off" d="M10 86H38V104H10M42 86H70V104H42ZM126 86H146V104H126ZM150 86H190M150 86V104H190"/>
+          <rect class="on" x="74" y="86" width="48" height="18"/><path class="on" d="M79 86V104M117 86V104"/>
+        </svg>
+        <div><b>cuts</b><p>the same script with a window. it still makes the first edit, now you can see it and move it.</p></div>
+      </li>
+    </ol>
+  </section>
+
+  <section class="x block cs-flat" id="screens">
+    <span class="eyebrow">one window</span>
+    <div class="frames">
+      <figure class="frame a">
+        <img class="shot cs-wide" src="assets/projects/cuts/strip.jpg" alt="cuts: one shot selected on the strip, its picture above" width="2560" height="1600" loading="lazy">
+        <figcaption><span>the strip. pull the edges to trim, drag to move, trash to remove.</span></figcaption>
+      </figure>
+      <figure class="frame c cs-right">
+        <img class="shot cs-wide" src="assets/projects/cuts/sheet.jpg" alt="cuts: every shot of the reel at once" width="2560" height="1600" loading="lazy">
+        <figcaption><span>the sheet. every shot at once.</span></figcaption>
+      </figure>
+      <figure class="frame c">
+        <img class="shot cs-wide" src="assets/projects/cuts/start.jpg" alt="cuts: the start screen" width="2560" height="1600" loading="lazy">
+        <figcaption><span>the start. drop a folder, or click the mark.</span></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="x block cs-flat" id="drawn">
+    <span class="eyebrow">how it works, drawn</span>
+
+    <figure class="dg">
+      <p class="dg-title">it keeps the best part.</p>
+      <p class="dg-lede">every clip is measured ten times a second. the sharpest, steadiest stretch stays, the rest is left out.</p>
+      <svg class="cs-line" viewBox="-1 -1 590 152" role="img" aria-label="one clip of 7.6 seconds: a line for sharpness, a line for shake, and the 1.3 seconds that were kept">
+        <rect class="box" x="0" y="0" width="588" height="150"/>
+        <rect class="keep" x="486.4" y="0" width="100.1" height="150"/><path class="grip" d="M486.4 0V150M586.5 0V150"/>
+        <path class="on" d="M0.0 62.4L7.8 65.4L15.7 68.0L23.5 67.4L31.4 62.4L39.2 56.5L47.0 48.9L54.9 42.2L62.7 39.5L70.6 40.3L78.4 40.6L86.2 42.1L94.1 42.7L101.9 41.9L109.8 41.6L117.6 40.9L125.4 40.9L133.3 41.5L141.1 43.3L149.0 44.2L156.8 45.8L164.6 45.7L172.5 44.2L180.3 42.0L188.2 39.1L196.0 36.2L203.8 32.8L211.7 30.3L219.5 29.2L227.4 32.6L235.2 36.3L243.0 40.2L250.9 45.6L258.7 49.3L266.6 50.6L274.4 52.6L282.2 53.9L290.1 52.9L297.9 51.2L305.8 47.4L313.6 44.1L321.4 42.0L329.3 39.5L337.1 35.3L345.0 33.2L352.8 32.6L360.6 31.9L368.5 32.7L376.3 36.1L384.2 39.1L392.0 40.9L399.8 41.0L407.7 42.9L415.5 45.4L423.4 46.1L431.2 45.9L439.0 46.9L446.9 45.6L454.7 44.2L462.6 43.6L470.4 41.1L478.2 37.6L486.1 33.9L493.9 29.9L501.8 26.0L509.6 23.1L517.4 21.5L525.3 21.2L533.1 20.5L541.0 18.6L548.8 16.8L556.6 15.7L564.5 13.7L572.3 12.3L580.2 12.1L588.0 12.0"/>
+        <path class="off" d="M0.0 132.3L7.8 132.1L15.7 134.3L23.5 132.0L31.4 127.0L39.2 124.2L47.0 120.9L54.9 115.5L62.7 112.5L70.6 114.7L78.4 119.8L86.2 120.5L94.1 120.2L101.9 124.5L109.8 124.5L117.6 125.0L125.4 127.9L133.3 130.0L141.1 132.3L149.0 138.0L156.8 135.2L164.6 131.4L172.5 128.8L180.3 125.6L188.2 123.3L196.0 123.3L203.8 121.0L211.7 120.5L219.5 117.6L227.4 112.4L235.2 111.5L243.0 109.8L250.9 115.1L258.7 112.9L266.6 112.6L274.4 110.9L282.2 107.2L290.1 97.5L297.9 95.5L305.8 100.5L313.6 98.8L321.4 96.5L329.3 98.4L337.1 105.4L345.0 98.2L352.8 98.8L360.6 109.5L368.5 105.4L376.3 94.8L384.2 96.5L392.0 99.4L399.8 87.3L407.7 90.9L415.5 89.8L423.4 88.6L431.2 84.3L439.0 92.3L446.9 87.2L454.7 93.1L462.6 91.1L470.4 84.0L478.2 85.8L486.1 85.6L493.9 90.8L501.8 102.7L509.6 117.8L517.4 118.7L525.3 129.7L533.1 126.1L541.0 123.8L548.8 125.3L556.6 125.5L564.5 122.4L572.3 122.6L580.2 118.2L588.0 112.3"/>
+      </svg>
+      <figcaption class="dg-cap"><span>top: how sharp. bottom: how much it shakes.</span><span>1.3 of 7.6 seconds kept</span></figcaption>
+    </figure>
+
+    <figure class="dg">
+      <p class="dg-title">it takes the hand out.</p>
+      <p class="dg-lede">the camera's path is followed frame by frame, then the picture is moved so the path becomes a straight line.</p>
+      <svg class="cs-line" viewBox="0 0 588 61" role="img" aria-label="the path of the camera during one shot, and the straight line it becomes">
+        <path class="off" d="M63.2 46.3L70.0 50.5L74.5 50.5L85.9 44.1L93.8 40.8L94.6 43.4L98.8 43.9L106.7 36.2L118.5 29.6L128.7 27.3L131.6 26.2L135.1 22.6L143.9 21.6L157.2 18.8L163.5 17.0L172.2 13.3L183.3 11.9L197.7 10.7L200.2 18.9L205.0 19.4L217.2 12.4L229.6 10.0L242.6 10.6L249.9 18.7L257.6 24.3L282.8 22.2L304.7 22.9L319.2 34.7L336.7 39.8L355.8 39.9L373.1 42.2L381.6 47.1L391.9 41.9L402.6 41.0L415.4 40.8L430.3 39.6L446.6 38.4L464.0 33.2L485.4 28.9L509.7 26.4L523.4 30.4L538.9 34.8L556.5 36.1L566.9 32.0L574.0 35.6"/><path class="on" d="M14.0 30.6L26.0 30.6L37.9 30.6L49.9 30.6L61.9 30.6L73.9 30.6L85.8 30.6L97.8 30.6L109.8 30.6L121.7 30.6L133.7 30.6L145.7 30.6L157.6 30.6L169.6 30.6L181.6 30.6L193.6 30.6L205.5 30.6L217.5 30.6L229.5 30.6L241.4 30.6L253.4 30.6L265.4 30.6L277.3 30.6L289.3 30.6L301.3 30.6L313.3 30.6L325.2 30.6L337.2 30.6L349.2 30.6L361.1 30.6L373.1 30.6L385.1 30.6L397.1 30.6L409.0 30.6L421.0 30.6L433.0 30.6L444.9 30.6L456.9 30.6L468.9 30.6L480.8 30.6L492.8 30.6L504.8 30.6L516.8 30.6L528.7 30.6L540.7 30.6"/>
+        <circle class="dot" cx="63.2" cy="46.3" r="1.6"/><circle class="dot" cx="70.0" cy="50.5" r="1.6"/><circle class="dot" cx="74.5" cy="50.5" r="1.6"/><circle class="dot" cx="85.9" cy="44.1" r="1.6"/><circle class="dot" cx="93.8" cy="40.8" r="1.6"/><circle class="dot" cx="94.6" cy="43.4" r="1.6"/><circle class="dot" cx="98.8" cy="43.9" r="1.6"/><circle class="dot" cx="106.7" cy="36.2" r="1.6"/><circle class="dot" cx="118.5" cy="29.6" r="1.6"/><circle class="dot" cx="128.7" cy="27.3" r="1.6"/><circle class="dot" cx="131.6" cy="26.2" r="1.6"/><circle class="dot" cx="135.1" cy="22.6" r="1.6"/><circle class="dot" cx="143.9" cy="21.6" r="1.6"/><circle class="dot" cx="157.2" cy="18.8" r="1.6"/><circle class="dot" cx="163.5" cy="17.0" r="1.6"/><circle class="dot" cx="172.2" cy="13.3" r="1.6"/><circle class="dot" cx="183.3" cy="11.9" r="1.6"/><circle class="dot" cx="197.7" cy="10.7" r="1.6"/><circle class="dot" cx="200.2" cy="18.9" r="1.6"/><circle class="dot" cx="205.0" cy="19.4" r="1.6"/><circle class="dot" cx="217.2" cy="12.4" r="1.6"/><circle class="dot" cx="229.6" cy="10.0" r="1.6"/><circle class="dot" cx="242.6" cy="10.6" r="1.6"/><circle class="dot" cx="249.9" cy="18.7" r="1.6"/><circle class="dot" cx="257.6" cy="24.3" r="1.6"/><circle class="dot" cx="282.8" cy="22.2" r="1.6"/><circle class="dot" cx="304.7" cy="22.9" r="1.6"/><circle class="dot" cx="319.2" cy="34.7" r="1.6"/><circle class="dot" cx="336.7" cy="39.8" r="1.6"/><circle class="dot" cx="355.8" cy="39.9" r="1.6"/><circle class="dot" cx="373.1" cy="42.2" r="1.6"/><circle class="dot" cx="381.6" cy="47.1" r="1.6"/><circle class="dot" cx="391.9" cy="41.9" r="1.6"/><circle class="dot" cx="402.6" cy="41.0" r="1.6"/><circle class="dot" cx="415.4" cy="40.8" r="1.6"/><circle class="dot" cx="430.3" cy="39.6" r="1.6"/><circle class="dot" cx="446.6" cy="38.4" r="1.6"/><circle class="dot" cx="464.0" cy="33.2" r="1.6"/><circle class="dot" cx="485.4" cy="28.9" r="1.6"/><circle class="dot" cx="509.7" cy="26.4" r="1.6"/><circle class="dot" cx="523.4" cy="30.4" r="1.6"/><circle class="dot" cx="538.9" cy="34.8" r="1.6"/><circle class="dot" cx="556.5" cy="36.1" r="1.6"/><circle class="dot" cx="566.9" cy="32.0" r="1.6"/><circle class="dot" cx="574.0" cy="35.6" r="1.6"/>
+      </svg>
+      <figcaption class="dg-cap"><span>dots: the hand, one per frame</span><span>line: what you see</span></figcaption>
+    </figure>
+
+    <figure class="dg">
+      <p class="dg-title">it breathes in and out.</p>
+      <p class="dg-lede">one slow zoom per shot, mostly in, then out, then in. clips that are too short are slowed down.</p>
+      <svg class="cs-line cs-reel" viewBox="-1 0 590 90" role="img" aria-label="21 shots, 34.6 seconds, 7 of them slowed down">
+        <path class="full" d="M0.0 19L24.2 1V89L0.0 71Z"/><path class="full" d="M27.2 19L47.4 1V89L27.2 71Z"/><path class="full" d="M50.4 1L72.3 19V71L50.4 89Z"/><path class="slow" d="M75.3 1L96.0 19V71L75.3 89Z"/><path class="slow" d="M99.0 19L126.6 1V89L99.0 71Z"/><path class="full" d="M129.6 1L148.7 19V71L129.6 89Z"/><path class="full" d="M151.7 19L166.8 1V89L151.7 71Z"/><path class="slow" d="M169.8 19L214.9 1V89L169.8 71Z"/><path class="full" d="M217.9 1L246.0 19V71L217.9 89Z"/><path class="full" d="M249.0 19L264.1 1V89L249.0 71Z"/><path class="full" d="M267.1 1L299.2 19V71L267.1 89Z"/><path class="slow" d="M302.2 19L309.4 1V89L302.2 71Z"/><path class="slow" d="M312.4 1L352.4 19V71L312.4 89Z"/><path class="full" d="M355.4 1L386.9 19V71L355.4 89Z"/><path class="full" d="M389.9 19L410.7 1V89L389.9 71Z"/><path class="slow" d="M413.7 1L444.1 19V71L413.7 89Z"/><path class="slow" d="M447.1 19L478.0 1V89L447.1 71Z"/><path class="full" d="M481.0 1L511.4 19V71L481.0 89Z"/><path class="full" d="M514.4 1L531.8 19V71L514.4 89Z"/><path class="full" d="M534.8 19L563.5 1V89L534.8 71Z"/><path class="full" d="M566.5 1L585.0 19V71L566.5 89Z"/>
+      </svg>
+      <figcaption class="dg-cap"><span>a real reel: 21 shots, 34.6 seconds. zooms drawn larger than they are.</span><span>outlined: slowed down</span></figcaption>
+    </figure>
+  </section>
+
+  <section class="x block cs-flat" id="decisions">
+    <span class="eyebrow">while you edit</span>
+    <dl class="offer cs-rows">
+      <div><dt>hold</dt><dd>keep the shots you like. a new draft changes everything else.</dd></div>
+      <div><dt>another moment</dt><dd>a different part of the same clip, without touching the rest.</dd></div>
+      <div><dt>keys</dt><dd>every action has one. press ? to see them.</dd></div>
+      <div><dt>nothing is lost</dt><dd>your clips are never changed. the edit is saved next to them as you work.</dd></div>
+      <div><dt>local only</dt><dd>no account, no upload. everything stays on your computer.</dd></div>
+    </dl>
+  </section>
+
+  <section class="x block cs-flat" id="devlog">
+    <span class="eyebrow">development log</span>
+    <div class="entries">
+      <div class="log-entry"><span class="date">Nov 14</span><span>reel_auto, the first script</span></div>
+      <div class="log-entry"><span class="date">Nov 21</span><span>second version: every clip is used, short ones are slowed down</span></div>
+      <div class="log-entry"><span class="date">Dec 23</span><span>the script gets a window</span></div>
+      <div class="log-entry"><span class="date">Dec 24</span><span>opens faster, renders on the graphics chip, a key for every action</span></div>
+      <div class="log-entry"><span class="date">Dec 24</span><span>source public</span></div>
+    </div>
+  </section>
+
+  <section class="x block cs-flat" id="next">
+    <span class="eyebrow">known limits</span>
+    <dl class="offer cs-rows">
+      <div><dt>no sound</dt><dd>reels come out silent. the music is added after.</dd></div>
+      <div><dt>one look</dt><dd>black and white, 9:16, 1080x1920.</dd></div>
+      <div><dt>rendering takes time</dt><dd>about six minutes for a 70 second reel on a small laptop.</dd></div>
+    </dl>
+  </section>
+
+  <footer>
+    <div class="foot x">
+      <div class="ficons">
+        <a href="https://instagram.com/xaocaf" aria-label="Instagram">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r="0.9" fill="currentColor" stroke="none"/></svg>
+        </a>
+        <a href="https://github.com/xaocaf" aria-label="GitHub">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 2.5c-5.25 0-9.5 4.25-9.5 9.5 0 4.2 2.72 7.76 6.5 9.02.48.09.65-.21.65-.46 0-.23-.01-.84-.01-1.64-2.64.57-3.2-1.27-3.2-1.27-.43-1.1-1.06-1.39-1.06-1.39-.86-.59.07-.58.07-.58.96.07 1.46.98 1.46.98.85 1.46 2.23 1.04 2.77.79.09-.62.33-1.04.6-1.28-2.11-.24-4.33-1.05-4.33-4.68 0-1.03.37-1.88.97-2.54-.1-.24-.42-1.2.09-2.5 0 0 .8-.25 2.6.97a9.02 9.02 0 014.74 0c1.8-1.22 2.6-.97 2.6-.97.51 1.3.19 2.26.09 2.5.6.66.97 1.5.97 2.54 0 3.64-2.23 4.44-4.35 4.67.34.29.65.87.65 1.75 0 1.26-.01 2.28-.01 2.59 0 .25.17.56.66.46 3.77-1.26 6.49-4.82 6.49-9.02 0-5.25-4.25-9.5-9.5-9.5z"/></svg>
+        </a>
+      </div>
+      <p class="brand">xaoc/af</p>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
