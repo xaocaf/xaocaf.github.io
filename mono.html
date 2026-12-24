@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>mono — xaocaf</title>
+<meta name="description" content="mono, a black and white photo editor for phone and desktop. your photos never leave your device.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="icon" href="assets/icons/favicon.ico" type="image/x-icon">
+</head>
+<body>
+
+  <nav>
+    <a href="index.html">xaocaf</a>
+    <div class="links">
+      <a href="index.html#development">work</a>
+      <a href="index.html#log">log</a>
+      <a href="index.html#about">about</a>
+      <a href="index.html#contact">contact</a>
+    </div>
+  </nav>
+
+  <header class="x cs-head">
+    <img class="cs-mark" src="assets/icons/mono.svg" alt="mono" width="72" height="72">
+    <h1>mono</h1>
+    <p class="cs-lede">a black and white photo editor for phone and desktop. your photos never leave your device.</p>
+    <dl class="cs-facts">
+      <div><dt>status</dt><dd>online version live, offline desktop version planned</dd></div>
+      <div><dt>built with</dt><dd>typescript and webgl2, no framework</dd></div>
+      <div><dt>runs on</dt><dd>the browser, on phone and desktop</dd></div>
+    </dl>
+    <div class="cs-links"><a class="u" href="https://monoprint.pages.dev" target="_blank" rel="noopener">try out mono</a><a class="u" href="https://github.com/xaocaf/mono" target="_blank" rel="noopener">source</a></div>
+  </header>
+
+  <section class="x block" id="tools">
+    <span class="eyebrow">what it does</span>
+    <dl class="offer cs-rows">
+      <div><dt>light</dt><dd>exposure, highlights, shadows</dd></div>
+      <div><dt>tone</dt><dd>contrast, whites, blacks</dd></div>
+      <div><dt>colour</dt><dd>how light the reds, yellows, greens and blues become</dd></div>
+      <div><dt>detail</dt><dd>sharpness, clarity, grain, vignette</dd></div>
+      <div><dt>crop</dt><dd>shapes, turn, straighten, zoom</dd></div>
+    </dl>
+  </section>
+
+  <section class="x block cs-flat" id="devlog">
+    <span class="eyebrow">development log</span>
+    <div class="entries">
+      <div class="log-entry"><span class="date">Dec 24</span><span>online version live, source public</span></div>
+    </div>
+  </section>
+
+  <section class="x block cs-flat" id="next">
+    <span class="eyebrow">known limits</span>
+    <dl class="offer cs-rows">
+      <div><dt>large photos</dt><dd>photos above 16.7 megapixels are saved smaller.</dd></div>
+      <div><dt>heic</dt><dd>heic files open only in browsers that support them, like safari.</dd></div>
+      <div><dt>refreshing</dt><dd>refreshing the page forgets the photo.</dd></div>
+    </dl>
+  </section>
+
+  <footer>
+    <div class="foot x">
+      <div class="ficons">
+        <a href="https://instagram.com/xaocaf" aria-label="Instagram">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r="0.9" fill="currentColor" stroke="none"/></svg>
+        </a>
+        <a href="https://github.com/xaocaf" aria-label="GitHub">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 2.5c-5.25 0-9.5 4.25-9.5 9.5 0 4.2 2.72 7.76 6.5 9.02.48.09.65-.21.65-.46 0-.23-.01-.84-.01-1.64-2.64.57-3.2-1.27-3.2-1.27-.43-1.1-1.06-1.39-1.06-1.39-.86-.59.07-.58.07-.58.96.07 1.46.98 1.46.98.85 1.46 2.23 1.04 2.77.79.09-.62.33-1.04.6-1.28-2.11-.24-4.33-1.05-4.33-4.68 0-1.03.37-1.88.97-2.54-.1-.24-.42-1.2.09-2.5 0 0 .8-.25 2.6.97a9.02 9.02 0 014.74 0c1.8-1.22 2.6-.97 2.6-.97.51 1.3.19 2.26.09 2.5.6.66.97 1.5.97 2.54 0 3.64-2.23 4.44-4.35 4.67.34.29.65.87.65 1.75 0 1.26-.01 2.28-.01 2.59 0 .25.17.56.66.46 3.77-1.26 6.49-4.82 6.49-9.02 0-5.25-4.25-9.5-9.5-9.5z"/></svg>
+        </a>
+      </div>
+      <p class="brand">xaoc/af</p>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
